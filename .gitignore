@@ -4,6 +4,3 @@ install.log
 pull.log
 lst/*
 yaml/*
-Data/MCNP_Models/*/*.log
-Data/MCNP_Models/*/*.o
-Data/MCNP_Models/*/*.m

@@ -1,0 +1,125 @@
+#!/bin/csh
+#####################################################################################################
+# Set up PBS parameters of the job
+#####################################################################################################
+#
+# Job's name
+#PBS -N RXS_600_Si28_Cu64
+#
+# Specify the number of CPU's and Nodes
+#PBS -l select=10:ncpus=40:mpiprocs=40
+#
+# Queue's name
+#PBS -q K4-standard
+#
+# Wall clock time in queue
+#PBS -l walltime=72:00:00
+#
+# Standard Error flows into Standard Output
+#PBS -j oe
+#PBS -o cross_section.log
+#
+# Email on end/abort
+#PBS -m ae
+#PBS -M robert.c.singleterry@nasa.gov
+#
+# Do not restart job
+#PBS -r n
+#
+#####################################################################################################
+# Set up the what CPUs are involved
+#####################################################################################################
+#
+setenv PBS_DIR $PBS_O_WORKDIR
+echo "Home directory is $PBS_DIR"
+echo "Running on host `hostname` echo Time is `date` echo Directory is `pwd`"
+echo "This job has allocated `wc -l < $PBS_NODEFILE` cpus"
+#
+#####################################################################################################
+# Set up the working directory
+#####################################################################################################
+#
+setenv PBS_O_WORKDIR /hpnobackup2/rsinglet/mctal2excel/test/600_Si28_Cu64
+setenv PBS_A_WORKDIR /hpnobackup2/rsinglet/mctal2excel/test
+setenv PBS_B_WORKDIR /hpnobackup2/rsinglet/mctal2excel
+echo "Working directory is $PBS_O_WORKDIR"
+if ( !(-e $PBS_O_WORKDIR) ) then
+   if ( !(-e $PBS_A_WORKDIR) ) then
+      if ( !(-e $PBS_B_WORKDIR) ) then
+      	 mkdir $PBS_B_WORKDIR
+      endif
+      mkdir $PBS_A_WORKDIR
+   endif
+   mkdir $PBS_O_WORKDIR
+endif
+chdir $PBS_O_WORKDIR
+#
+#####################################################################################################
+# Set up compilers and MPI libraries for the MCNP version being executed
+#####################################################################################################
+#
+source /usr/local/pkgs/modules/init/tcsh
+module purge
+module add gcc/11.3.0
+module add     intel_oneAPI/2022.1
+module add mpi-intel_oneAPI/2022.2
+module list
+#
+#####################################################################################################
+# Set up the data path to the cross section data
+#####################################################################################################
+#
+if ( mcnp_xs_rcs == "mcnp_xs_B1" ) then
+    setenv DATAPATH "/hpnobackup2/shared/rsinglet/MCNP6B1/MCNP_DATA"
+else
+    setenv DATAPATH "/hpnobackup2/shared/rsinglet/MCNP6.2/MCNP_DATA"
+endif
+echo "DATAPATH set to: `printenv DATAPATH`"
+#
+#####################################################################################################
+# Copy the input deck to the working directory
+#####################################################################################################
+#
+rm cross_section.inp
+cp ${PBS_DIR}/cross_section.inp .
+#
+#####################################################################################################
+# Copy the aux file for cross section or yield generation in the tropt card
+#####################################################################################################
+#
+rm cross_section.inx
+cp ${PBS_DIR}/cross_section.inx .
+#
+#####################################################################################################
+# Copy the material file to the working directory
+#####################################################################################################
+#
+rm copper64.mat
+cp ${PBS_DIR}/../../../../target_materials/copper64.mat .
+#
+#####################################################################################################
+# Delete the output and mctal files
+#####################################################################################################
+#
+rm cross_section.o
+rm cross_section.m
+#
+#####################################################################################################
+# Execute the proper MCNP version and remove the proper restart file
+#####################################################################################################
+#
+rm cross_section.r.h5
+time   mpirun    /hpnobackup2/shared/rsinglet/MCNP6.3/bin/mcnp6.mpi                                        inp=cross_section.inp   nam=cross_section.
+#
+#####################################################################################################
+# Copy back the output and mctal files
+#####################################################################################################
+#
+cp  cross_section.o    ${PBS_DIR}
+cp  cross_section.m    ${PBS_DIR}
+#
+#####################################################################################################
+# Exit script
+#####################################################################################################
+#
+exit

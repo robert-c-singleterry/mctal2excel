@@ -1,0 +1,77 @@
+MCNP6 with LAQGSM3.03: 600 MeV/A Si28 on Cu64 cross_section
+C
+C Cell cards
+C
+1  1 -8.96 -501      imp:n=1
+2  0        501 -502 imp:n=1
+99 0             502 imp:n=0
+
+C
+C Surface cards
+C
+501 so 0.01
+502 so 1
+
+C
+C Copper64 target, density 8.96 g/cc
+C
+m1      29064 1.0
+C
+C Source of Si28 at energy 600 * 028 = 16800
+C
+sdef par=14028 erg=16800 vec=0 0 1 dir=1
+C
+C High energy cutoffs
+C
+phys:n 16800  6j 0.000001
+phys:q 16800
+phys:h 16800  1j 0.000001
+phys:g 16800
+phys:a 16800
+phys:d 16800
+phys:t 16800
+phys:s 16800
+C
+phys:# 16800
+C
+phys:/ 16800
+phys:z 16800
+phys:* 16800
+C
+phys:| 16800
+phys:! 16800
+C
+phys:K 16800
+phys:% 16800
+phys:^ 16800
+phys:? 16800
+C
+phys:e 16800
+C
+phys:u 16800
+phys:< 16800
+phys:v 16800
+phys:> 16800
+C
+C Number of histories
+C
+nps       1e6
+prdmp  j  1e5  1  5  1e5
+C
+C Some reactions get lost particles, do not stop
+C
+lost 100000
+C
+C Use CEM/LAQGSM V3.03 for all energies for heavy and light with immediate interactions
+C
+lca 7j -1 1 1
+C
+C    Light Ion          HI  Pion   Muon   Kaon     Electron  Neutrio
+mode n q h g a d t s    #   / z *  | !    K % ^ ?  E         U < V >
+C
+C Transport Options
+tropt genxs cross_section.inx nreact on nescat on
+C
+C Put these tables in the output
+C
+print 40 110 95

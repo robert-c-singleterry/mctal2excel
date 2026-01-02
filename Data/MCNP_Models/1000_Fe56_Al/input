@@ -1,0 +1,159 @@
+mctal2excel mctal test generation 1000 MeV/nucleon Fe56 on Aluminum
+C
+C =====================================================================
+C Cell Cards
+C =====================================================================
+C
+1000  1  -2.7  -100       IMP:N=1    $ Aluminum ball
+2000  2  -1.0  +100 -200  IMP:N=1    $ Tally Volume 1 of water
+3000  2  -1.0  +200 -300  IMP:N=1    $ Tally Volume 2 of water
+4000  0        +300 -999  IMP:N=1    $ Void from tally volume to the end of Universe
+9999  0        +999       IMP:N=0    $ Rest of Universe
+
+C
+C =====================================================================
+C Surface Cards
+C =====================================================================
+C
+C Surface Geometry
+100    sz 10.0 10.0    $ Sphere centered on z-axis at 10 cm and radius of 10 cm
+200    so 100.0        $ tally surface 1
+300    so 200.0        $ tally surface 2
+999    so 1000.0       $ Sphere that encompases the Universe
+C
+C Segment Geometry
+250    kz    0    0.001906278     1  $  2.5 deg
+750    kz    0    0.017332380     1  $  7.5 deg
+125    kz    0    0.049148523     1  $ 12.5 deg
+175    kz    0    0.099413326     1  $ 17.5 deg
+225    kz    0    0.171572875     1  $ 22.5 deg
+275    kz    0    0.270990054     1  $ 27.5 deg
+325    kz    0    0.405858517     1  $ 32.5 deg
+375    kz    0    0.588790706     1  $ 37.5 deg
+425    kz    0    0.839662820     1  $ 42.5 deg
+575    kz    0    2.463912811     1  $ 57.5 deg
+625    kz    0    3.690172332     1  $ 62.5 deg
+775    kz    0    20.34649121     1  $ 77.5 deg
+825    kz    0    57.69548054     1  $ 82.5 deg
+
+C
+C =====================================================================
+C Number of histories
+C =====================================================================
+C
+nps       3990000
+prdmp  j  399000  1  5  399000
+C
+C =====================================================================
+C Material Cards
+C =====================================================================
+C
+m1  13027  1.0
+m2  01001  2.0  08016  1.0
+C
+C =====================================================================
+C Mode cards
+C =====================================================================
+C
+C    Light Ion          HI  Pion   Muon   Kaon     Electron  Neutrio
+mode n q h g a d t s    #   / z *  | !    K % ^ ?  E         U < V >
+mphys on
+C
+C =====================================================================
+C Source card
+C =====================================================================
+C
+sdef  par=26056  erg=56000  pos=0 0 0  vec=0 0 1  dir=1
+C
+C =====================================================================
+C Tally Cards
+C =====================================================================
+C
+e0 1.0e-3 29ilog 1.0e4 T
+C
+fc1 Neutron current tally on surfaces 100, 200, and 300 with a total
+f1:n 100 200 300 T
+c1 -0.9 18i 1.0 T
+fq1 e c
+C
+fc11 Heavy Ion current tally on surfaces 100, 200, and 300 with a total
+f11:# 100 200 300 T
+c11 -0.9 18i 1.0 T
+ft11 res
+fq11 f e c
+C
+fc21 Neutron current tally by segment divisor on surface 100, 200, and 300 with a total
+f21:n 100
+fq21 f e s
+fs21  -250 -750 -125 -175 -225 -275 -325 -375 -425 -575 -625 -775 -825 T
+sd21  0.00598020  $ 2pi(cos0 -cos2.5)
+      0.04777332  $ 2pi(cos2.5 - cos7.5)
+      0.09518306  $ 2pi(cos7.5 - cos12.5)
+      0.14186840  $ 2pi(cos12.5 - cos17.5)
+      0.18747403  $ 2pi(cos17.5 - cos22.5)
+      0.23165287  $ 2pi(cos22.5 - cos27.5)
+      0.27406869  $ 2pi(cos27.5 - cos32.5)
+      9.31439869  $ 2pi(cos32.5 - cos37.5)
+      0.35233592  $ 2pi(cos37.5 - cos42.5)
+      1.25649713  $ 2pi(cos42.5 - cos57.5)
+      0.47470090  $ 2pi(cos57.5 - cos62.5)
+      1.54132190  $ 2pi(cos62.5 - cos77.5)
+      0.53980995  $ 2pi(cos77.5 - cos82.5)
+      7.10330556  $ 2pi(cos82.5 - cos180)
+      12.5663706  $ 4pi
+C
+fc4 Neutron flux tally in volumes 1000, 2000, and 3000 with a total
+f4:n 1000 2000 3000 T
+fq4 e f
+C
+fc14 Heavy Ion flux tally in volumes 1000, 2000, and 3000 with a total
+f14:# 1000 2000 3000 T
+fq14 u e f
+ft14 res
+C
+fc6 Dose tally in volumes 1000, 2000, and 3000 with a total
++f6 1000 2000 3000 T
+fq6 e f
+C
+fc16 Neutron dose tally in volumes 1000, 2000, and 3000 with a total
+f16:n 1000 2000 3000 T
+fq16 e f
+C
+fc26 Neutron dose tally in volumes 1000, 2000, and 3000 with a total
+f26:# 1000 2000 3000 T
+fq26 u e f
+ft26 res
+C
+C =====================================================================
+C Physics Cards
+C =====================================================================
+C
+phys:n 56000
+phys:q 56000
+phys:h 56000
+phys:g 56000
+phys:a 56000
+phys:d 56000
+phys:t 56000
+phys:s 56000
+C
+phys:# 56000
+C
+phys:/ 56000
+phys:z 56000
+phys:* 56000
+C
+phys:| 56000
+phys:! 56000
+C
+phys:K 56000
+phys:% 56000
+phys:^ 56000
+phys:? 56000
+C
+phys:e 56000
+C
+phys:u 56000
+phys:< 56000
+phys:v 56000
+phys:> 56000

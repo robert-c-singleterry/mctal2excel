@@ -45,6 +45,7 @@ where
 # Subroutines that produce the output from the question answers:
 
  Output:
+ ```
       Fmt      Q3  Q4  Q5   Q6       Rows       Columns
  AAA: 330/100  2   2   y/n  0        Cosine     <tal>/<err> pairs for all Energy and surf                      (F1 and F2)
 
@@ -67,3 +68,4 @@ where
  NNN: 370/120  1   0        2/3/4/5  surf/cell  <tal>/<err> pairs for all OLTARIS/Z/GZ/sum and surf/cell       (F1, F2, F4, and F6)
 
  DDD: 300/130  0   0        0        Z          <A>/<tal>/<err> triplets for all A's with values for a particlular Z
+```

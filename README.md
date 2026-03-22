@@ -129,3 +129,10 @@ Note that the tally number 9990 does not get printed out in the current version 
 40    2   mean_recoil_A
 50    3   residual_ZA
 ```
+
+# Things to be done
+
+1. fix this file! (make it a regular format like the others)
+2. make MCTAL_READ private
+3. make the app file more moduler (hide the guts in the input/output/write) and have 1 call and 1 module used in the app
+

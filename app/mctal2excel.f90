@@ -71,14 +71,15 @@ Program mctal2excel
 ! III: 350/120  1   2        1        surf       <tal>/<err> pairs for all U and C                              (F1 and F2)
 ! JJJ: 340/120  1   1        1        surf       <tal>/<err> pairs for all U and E                              (F1 and F2)
 ! KKK: 350/120  1   0        1        cell       <tal>/<err> pairs for all U                                    (F4 and F6)
+! PPP: 390/120  3   0        1        cell       <tal>/<err> pairs for all total U                              (F4 and F6)
 !
 ! LLL: 360/120  1   2        2/3/4/5  surf/cell  <tal>/<err> pairs for all OLTARIS/Z/GZ/sum and C and surf      (F1 and F2)
 ! MMM: 360/120  1   1        2/3/4/5  surf/cell  <tal>/<err> pairs for all OLTARIS/Z/GZ/sum and E and surf      (F1 and F2)
 ! NNN: 370/120  1   0        2/3/4/5  surf/cell  <tal>/<err> pairs for all OLTARIS/Z/GZ/sum and surf/cell       (F1, F2, F4, and F6)
 !
-! PPP: 390/120  3   0        1        cell       <tal>/<err> pairs for all total U                              (F4 and F6)
+! QQQ: set     -1   0        0        tally      <tal#>/<comment>                                               (F1, F2, F4, and F6)
 !
-! QQQ: 300/130 -1   0        0        tally      <tal#>/<comment>                                               (F1, F2, F4, and F6)
+! DDD: 380/130  0   0        0        Z          <A>/<tal>/<err> triplets for all A's with values for a particlular Z
 !
 !***********************************************************************
 !

@@ -14,8 +14,8 @@ where
            file name ending in '.csv' produces a CSV file
            all other extensions produce a columnated ASCII file
      2) The number of tallies to read
-
-     3) total = <0|1|2|3>
+     3) total = <-1|0|1|2|3>
+          -1: print out tally number with comment
            0: special output from genxs mctal file for tally 50
            1: total over all surfaces
            2: distribution (entry 4) over the inputted surfaces
@@ -24,7 +24,7 @@ where
            0: none
            1: energy
            2: cosine
-     5) If total = 2 or 3: <Y|y|anything>
+     5) If Q3 total = 2 or 3: <Y|y|anything>
            Y|y: flux (#/cm^2-MeV)
            !Y|!y: histogram or current (#/cm^2)
      6) tally user bin output = <0|1|2|3|4|5>
@@ -42,7 +42,7 @@ where
 
 # Cross section tallies
 
-If a cross sections or yields are wanted from a properly formatted mctal file, then the `${datapath}/genxs_tallies.dat` file is used.  This brings in the potential tally number (checked to see if it exists in the mctal file), an input flag (1, 2, or 3), and the csv file name (minus the extension).  The DDD subroutine is used to output the data for the 50 tally (residual nuclei). The tally numbers are set when the GENXS MCNP card is used and reflected in the `genxs_tallies` file.  For an input flag, these inputs are used:
+If cross sections or yields are wanted from a properly formatted mctal file, then the `${datapath}/genxs_tallies.dat` file is used.  This brings in the potential tally number (checked to see if it exists in the mctal file), an input flag (1, 2, or 3), and the csv file name (minus the extension).  The DDD subroutine is used to output the data for the 50 tally (residual nuclei). The tally numbers are set when the GENXS MCNP card is used and reflected in the `genxs_tallies` file.  For an input flag, these inputs are used:
 
 | Input flag | Q2   | Q3   | Q4   | Q5   | Q6   | Tallies          |
 | :---       | :--- | :--- | :--- | :--- | :--- | :---             |
@@ -54,6 +54,7 @@ If a cross sections or yields are wanted from a properly formatted mctal file, t
 
  Output:
  ```
+               Question answers      Output
       Fmt      Q3  Q4  Q5   Q6       Rows       Columns
  AAA: 330/100  2   2   y/n  0        Cosine     <tal>/<err> pairs for all Energy and surf                      (F1 and F2)
 
@@ -75,7 +76,7 @@ If a cross sections or yields are wanted from a properly formatted mctal file, t
  MMM: 360/120  1   1        2/3/4/5  surf/cell  <tal>/<err> pairs for all OLTARIS/Z/GZ/sum and E and surf      (F1 and F2)
  NNN: 370/120  1   0        2/3/4/5  surf/cell  <tal>/<err> pairs for all OLTARIS/Z/GZ/sum and surf/cell       (F1, F2, F4, and F6)
 
- QQQ: set     -1   0        0        tally     <tally #>/<comment>                                             (F1, F2, F4, and F6) 
+ QQQ: set     -1   0                 tally     <tally #>/<comment>                                             (F1, F2, F4, and F6) 
 
  DDD: 380/130  0   0        0        Z          <A>/<tal>/<err> triplets for all A's with values for a particlular Z (tally 50 for GENXS output)
 ```

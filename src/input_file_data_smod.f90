@@ -29,8 +29,8 @@ Contains
 !
     Write (OU,15)
     Write (OU,10) 'The file name for output:'
-    Read(IU,*) IFD%outfile
-    Write(OU,11) 'You named the output file: ', trim(IFD%outfile)
+    Read  (IU,* ) IFD%outfile
+    Write (OU,11) 'You named the output file: ', trim(IFD%outfile)
 !
 !***********************************************************************
 ! Determine output type by extension of the file name
@@ -50,7 +50,7 @@ Contains
 !
     Write (OU,15)
     Write (OU,10) 'How many tallies do you want to plot?'
-    Read (IU,*) IFD%number_tallies
+    Read  (IU,* ) IFD%number_tallies
     Write (OU,12) 'You want this many tallies: ', IFD%number_tallies
 !
 !***********************************************************************
@@ -60,21 +60,21 @@ Contains
     Write (OU,15)
     Write (OU,10) 'Do you want (-1) Tally Comment Output, (0) GENXS output, (1) totals over all surfaces, (2) distributions over inputted surfaces, or (3) total bin from the FT RES user bins?'
     Read (IU,*) ctemp
-    If ( SD%String_Compare ( ctemp, '-1' ) ) Then
+    If      ( SD%String_Compare ( ctemp, '-1' ) ) Then
        IFD%total = number_comment
        Write (OU,10) 'You want the tally number and comments writen out'
-    Else If ( SD%String_Compare ( ctemp, '0' ) ) Then
+    Else If ( SD%String_Compare ( ctemp,  '0' ) ) Then
        IFD%total = genxs
        Write (OU,10) 'You want the special GENXS output for Tally 50'
        Write (OU,10) 'Reading in the isotopes_tracked.dat file'
        Call MC%Initialize_Isotopes_Tracked ()
-    Else If ( SD%String_Compare ( ctemp, '1' ) ) Then
+    Else If ( SD%String_Compare ( ctemp,  '1' ) ) Then
        IFD%total = total_surf
        Write (OU,10) 'You want the totals over all surfaces'
-    Else If ( SD%String_Compare ( ctemp, '2' ) ) Then
+    Else If ( SD%String_Compare ( ctemp,  '2' ) ) Then
        IFD%total = total_dist_inp
        Write (OU,10) 'You want the distributions over the inputted surfaces'
-    Else If ( SD%String_Compare ( ctemp, '3' ) ) Then
+    Else If ( SD%String_Compare ( ctemp,  '3' ) ) Then
        IFD%total = total_dist_tot
        Write (OU,10) 'You want the total bin from the FT RES user bins'
     Else
@@ -189,11 +189,11 @@ Contains
 ! Allocating memory
 !***********************************************************************
 !
-       Allocate ( IFD%mtal  (IFD%number_tallies), IFD%surfcell(IFD%number_tallies) )
-       Allocate ( IFD%found1(IFD%number_tallies), IFD%found2  (IFD%number_tallies) )
-       Allocate ( IFD%ital  (IFD%number_tallies), IFD%isuf    (IFD%number_tallies) )
-       IFD%ital = 0_ikind
-       IFD%isuf = 0_ikind
+    Allocate ( IFD%mtal  (IFD%number_tallies), IFD%surfcell(IFD%number_tallies) )
+    Allocate ( IFD%found1(IFD%number_tallies), IFD%found2  (IFD%number_tallies) )
+    Allocate ( IFD%ital  (IFD%number_tallies), IFD%isuf    (IFD%number_tallies) )
+    IFD%ital = 0_ikind
+    IFD%isuf = 0_ikind
 !
 !***********************************************************************
 ! Loop over tallies

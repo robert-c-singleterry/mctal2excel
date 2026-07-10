@@ -1,9 +1,11 @@
 Program mctal2excel
 !
   Use kind_parameters_mod
-  Use parameters_mod
   Use command_line_argument_data_mod
+!
   Use mctal_data_mod
+!
+  Use parameters_mod
   Use input_file_data_mod
   Use output_file_data_mod
   Use write_data_mod
@@ -26,7 +28,6 @@ Program mctal2excel
 !           file name ending in '.csv' produces a CSV file
 !           all other extensions produce a columnated ASCII file
 !     2) The number of tallies to read
-!
 !     3) total = <-1|0|1|2|3>
 !          -1: print out tally number with comment
 !           0: special output from genxs mctal file for tally 50
@@ -77,7 +78,7 @@ Program mctal2excel
 ! MMM: 360/120  1   1        2/3/4/5  surf/cell  <tal>/<err> pairs for all OLTARIS/Z/GZ/sum and E and surf      (F1 and F2)
 ! NNN: 370/120  1   0        2/3/4/5  surf/cell  <tal>/<err> pairs for all OLTARIS/Z/GZ/sum and surf/cell       (F1, F2, F4, and F6)
 !
-! QQQ: set     -1   0        0        tally      <tal#>/<comment>                                               (F1, F2, F4, and F6)
+! QQQ: set     -1   0                 tally      <tal#>/<comment>                                               (F1, F2, F4, and F6)
 !
 ! DDD: 380/130  0   0        0        Z          <A>/<tal>/<err> triplets for all A's with values for a particlular Z
 !
@@ -212,48 +213,60 @@ Program mctal2excel
        End If
 !
 !***********************************************************************
+! Check if not the tally/comment output
+!***********************************************************************
+!
+       If ( IFD%total .ne. number_comment ) Then
+!
+!***********************************************************************
 ! Set and Check maximum number of energy bins
 !***********************************************************************
 !
-       OFD%maxE = OFD%Max_Bins ( IFD%number_tallies, IFD%ital, MC%Ebnum, MC%tenergy, Error )
-       If ( Error ) Then
-          Write (OU,10) 'Energy Bins did not check out'
-          Go To 999
-       End If
+          OFD%maxE = OFD%Max_Bins ( IFD%number_tallies, IFD%ital, MC%Ebnum, MC%tenergy, Error )
+          If ( Error ) Then
+             Write (OU,10) 'Energy Bins did not check out'
+             Go To 999
+          End If
 !
 !***********************************************************************
 ! Set and Check maximum number of cosine bins
 !***********************************************************************
 !
-       OFD%maxC = OFD%Max_Bins ( IFD%number_tallies, IFD%ital, MC%Cbnum, MC%tcos, Error )
-       If ( Error ) Then
-          Write (OU,10) 'Cosine Bins did not check out'
-          Go To 999
-       End If
+          OFD%maxC = OFD%Max_Bins ( IFD%number_tallies, IFD%ital, MC%Cbnum, MC%tcos, Error )
+          If ( Error ) Then
+             Write (OU,10) 'Cosine Bins did not check out'
+             Go To 999
+          End If
 !
 !***********************************************************************
 ! Set and Check maximum number of segment bins
 !***********************************************************************
 !
-       OFD%maxS = OFD%Max_Bins ( IFD%number_tallies, IFD%ital, MC%Sbnum, MC%tseg, Error )
-       If ( Error ) Then
-          Write (OU,10) 'Segment Bins did not check out'
-          Go To 999
-       End If
+          OFD%maxS = OFD%Max_Bins ( IFD%number_tallies, IFD%ital, MC%Sbnum, MC%tseg, Error )
+          If ( Error ) Then
+             Write (OU,10) 'Segment Bins did not check out'
+             Go To 999
+          End If
 !
 !***********************************************************************
 ! Set and Check User Bins (for isotopes only)
 !***********************************************************************
 !
-       Call OFD%Max_User_Bins ( MC%ntal, MC%Ubnum, MC%tuser )
+          Call OFD%Max_User_Bins ( MC%ntal, MC%Ubnum, MC%tuser )
 !
 !***********************************************************************
 ! Check that user bins are appropriate and get the data out of the user bins in the proper format
 !***********************************************************************
 !
-       If ( OFD%Set_and_Check_User_Bins ( OU, IFD%utal, IFD%number_tallies, IFD%mtal, IFD%ital, MC ) ) Then
-          Write (OU,10) 'User Bins did not check out'
-          Go To 999
+          If ( OFD%Set_and_Check_User_Bins ( OU, IFD%utal, IFD%number_tallies, IFD%mtal, IFD%ital, MC ) ) Then
+             Write (OU,10) 'User Bins did not check out'
+             Go To 999
+          End If
+!
+!***********************************************************************
+! End of check for tally/comment
+!***********************************************************************
+!
        End If
 !
 !***********************************************************************
@@ -380,7 +393,7 @@ Program mctal2excel
 ! QQQ (-1 0 0)
 !***********************************************************************
 !
-       Else If ( ( IFD%total .eq. number_comment )  .and.  ( IFD%indep .eq. indep_none )  .and.  ( IFD%utal .eq. utal_none )   ) Then
+       Else If ( IFD%total .eq. number_comment ) Then
           Call WD%QQQ ( LU, IFD, OFD, MC )
 !
 !***********************************************************************

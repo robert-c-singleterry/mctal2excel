@@ -4,49 +4,56 @@ Submodule ( write_data_mod ) write_data_smod
 !
 !********************************************************************************
 ! Spaced file output
-  !********************************************************************************
-  !
-  Integer(KIND=ikind), Parameter :: MAX_COL = 100000000
-!                                                                                                                                                           ! Spacing after the :
-  Character(LEN=*), Parameter :: F100 = "( 2 ( 1pe14.6e3, 1x  ),              :, 100000000 ( 2 ( 1pe14.6e3, 1x  ) ) )"                                                ! 14+1+14+1                = 30
-  Character(LEN=*), Parameter :: F300 = "( 'Energy',  9x,  'Mid-Energy', 5x,  :, 100000000 ( i2.2, '-', i3.3, ':', i4.4, '/', i5.5, '/', i4.4, 1x,  'error', 2x  ) )" ! 2+1+3+1+4+1+5+4+ 1 +5+2  = 30
-  Character(LEN=*), Parameter :: F310 = "( 'Energy',  9x,  'Mid_Energy', 5x,  :, 100000000 ( i6.6, ':', i4.4, '/', i5.5, '/', i4.4,            1x,  'error', 2x  ) )" ! 6+1+4+1+5+1+4+   1 +5+2  = 30
-  Character(LEN=*), Parameter :: F320 = "( 'Energy',  9x,  'Mid_Energy', 5x,  :, 100000000 ( i4.4, '/', i5.5, '/', i4.4,                       1x,  'error', 9x  ) )" ! 4+1+5+1+4+       1 +5+9  = 30
-  Character(LEN=*), Parameter :: F321 = "( 'Energy',  9x,  'Mid_Energy', 5x,  :, 100000000 ( i4.4, '/', f0.2, '/', i4.4,                       1x,  'error', 8x  ) )" ! 4+1+6+1+4+       1 +5+8  = 30
-  Character(LEN=*), Parameter :: F330 = "( 'Cosine',  9x,  'Mid_Cosine', 5x,  :, 100000000 ( i4.4, '/', i5.5, '/', i4.4,                       1x,  'error', 9x  ) )" ! 4+1+5+1+4+       1 +5+9  = 30
+!    Z                      -> 3
+!    A                      -> 3
+!    tally number           -> 4
+!    surface or cell number -> 5
+!    index                  -> 4
+!    user bin               -> 6
+!    average of cosine      -> 6
+!********************************************************************************
 !
-  Character(LEN=*), Parameter :: F120 = "( i7.7,                         1x,  :, 100000000 ( 2 ( 1pe14.6e3, 1x  ) ) )"                                                ! 14+1+14+1                = 30
-  Character(LEN=*), Parameter :: F340 = "( 'cel/sur',                    1x,  :, 100000000 ( i6.6, '/', i4.4,                                  4x,  'error', 10x ) )" ! 6+1+4+           4 +5+10 = 30
-  Character(LEN=*), Parameter :: F350 = "( 'cel/sur',                    1x,  :, 100000000 ( i6.6, '/', i4.4, '/', i4.4,                       1x,  'error', 8x  ) )" ! 6+1+4+1+4+       1 +5+8  = 30
-  Character(LEN=*), Parameter :: F360 = "( 'cel/sur',                    1x,  :, 100000000 ( i2.2, '/', i3.3, ':', i4.4, '/', i4.4,            1x,  'error', 8x  ) )" ! 2+1+3+1+4+1+4+   1 +5+8  = 30
-  Character(LEN=*), Parameter :: F370 = "( 'cel/sur',                    1x,  :, 100000000 ( i2.2, '/', i3.3, ':', i4.4,                       4x,  'error', 10x ) )" ! 2+1+3+1+4+       4 +5+10 = 30
-  Character(LEN=*), Parameter :: F390 = "( 'cel/sur',                    1x,  :, 100000000 ( i4.4, ':', 'Total'                                5x,  'error', 10x ) )" ! 4+1+5+           5 +5+10 = 30
+  Integer(KIND=ikind), Parameter :: MAX_COL = 100000000
+!                                                                                                                                                                          ! Spacing after the :
+  Character(LEN=*), Parameter :: F100 = "( 2 ( 1pe15.7e3, 1x  ),              :, 100000000 ( 2 ( 1pe15.7e3, 1x  ) ) )"                                                     ! 15                + 1 (16) + 15 +  1 (16) = 32
+  Character(LEN=*), Parameter :: F300 = "( 'Energy',  9x,  'Mid-Energy', 5x,  :, 100000000 ( i3.3, '-', i3.3, ':', i4.4, '/', i5.5, '/', i4.4, 2x, 'error',  2x  ) )"      ! 3+1+3+1+4+1+5+1+4 + 1 (24) +  5 +  3 ( 8) = 32   Z-A:tally number/surface or cell number/index       - EEE
+  Character(LEN=*), Parameter :: F310 = "( 'Energy',  9x,  'Mid_Energy', 5x,  :, 100000000 ( i6.6, ':', i4.4, '/', i5.5, '/', i4.4,            1x, 'error',  3x  ) )"      ! 6+1+4+1+5+1+4     + 1 (23) +  5 +  4 ( 9) = 32   user bin:tally number/surface or cell number/index  - CCC
+  Character(LEN=*), Parameter :: F320 = "( 'Energy',  9x,  'Mid_Energy', 5x,  :, 100000000 ( i4.4, '/', i5.5, '/', i4.4,                       1x, 'error', 11x  ) )"      ! 4+1+5+1+4         + 1 (16) +  5 + 11 (16) = 32   tally number/surface or cell number/index           - BBB, OOO
+  Character(LEN=*), Parameter :: F321 = "( 'Energy',  9x,  'Mid_Energy', 5x,  :, 100000000 ( i4.4, '/', f0.2, '/', i4.4,                       1x, 'error', 10x  ) )"      ! 4+1+6+1+4         + 1 (17) +  5 + 10 (15) = 32   tally number/average of cosine/index                - BBB
+  Character(LEN=*), Parameter :: F330 = "( 'Cosine',  9x,  'Mid_Cosine', 5x,  :, 100000000 ( i4.4, '/', i5.5, '/', i4.4,                       1x, 'error', 11x  ) )"      ! 4+1+5+1+4         + 1 (16) +  5 + 11 (16) = 32   tally number/surface or cell number/index           - AAA
+!
+  Character(LEN=*), Parameter :: F120 = "( i7.7,                         1x,  :, 100000000 ( 2 ( 1pe15.7e3, 1x  ) ) )"                                                     ! 15                + 1 (16) + 15 +  1 (16) = 32
+  Character(LEN=*), Parameter :: F340 = "( 'cel/sur',                    1x,  :, 100000000 ( i6.6, '/', i6.6,                                  3x, 'error', 11x ) )"       ! 6+1+6             + 3 (16) +  5 + 11 (16) = 32   tally number/index                                  - FFF, GGG, HHH, JJJ
+  Character(LEN=*), Parameter :: F350 = "( 'cel/sur',                    1x,  :, 100000000 ( i6.6, '/', i4.4, '/', i4.4,                       1x, 'error',  8x ) )"       ! 6+1+4+1+4         + 1 (17) +  5 + 10 (15) = 32   user bin/tally number/index                         - III, KKK
+  Character(LEN=*), Parameter :: F360 = "( 'cel/sur',                    1x,  :, 100000000 ( i3.3, '/', i3.3, ':', i4.4, '/', i4.4,            1x, 'error', 10x ) )"       ! 3+1+3+1+4+1+4     + 1 (17) +  5 + 10 (15) = 32   Z/A:tally number/index                              - LLL, MMM
+  Character(LEN=*), Parameter :: F370 = "( 'cel/sur',                    1x,  :, 100000000 ( i3.3, '/', i3.3, ':', i4.4,                       4x, 'error', 11x ) )"       ! 3+1+3+1+4         + 4 (16) +  5 + 11 (16) = 32   Z/A:tally number                                    - NNN
+  Character(LEN=*), Parameter :: F390 = "( 'cel/sur',                    1x,  :, 100000000 ( i4.4, ':', 'Total'                                6x, 'error', 11x ) )"       ! 4+1+5             + 6 (16) +  5 + 11 (16) = 32   tally number                                        - PPP
 !
   Character(LEN=*), Parameter :: F130 = "( i3.3, 1x, a15 )"
-  Character(LEN=*), Parameter :: F131 = "(                                    :, 100000000 ( i3.3, 1x, 2 ( 1pe14.6e3, 1x ) ) )"                                       ! 3+1+14+1+14+1            = 34
-  Character(LEN=*), Parameter :: F380 = "( 'Z', 3x, 'Element Name',      3x,  :, 100000000 ( a1,   3x,                      'Cross_Sec_Barns', 1x,  'error', 9x  ) )" ! 1+3+15+          1 +5+9  = 34
+  Character(LEN=*), Parameter :: F131 = "(                                    :, 100000000 ( i3.3, 1x, 2 ( 1pe15.7e3, 1x ) ) )"                                            ! 3+1 + 15+1 + 15+1 = 36
+  Character(LEN=*), Parameter :: F380 = "( 'Z', 3x, 'Element Name',      3x,  :, 100000000 ( a1,   3x, 'Cross_Sec_Barns', 1x,  'error', 11x  ) )"                          ! 1+3 + 15+1 + 5+11 = 36                                                                               - DDD
 !
 !********************************************************************************
 ! CSV file output
 !********************************************************************************
 !
-  Character(LEN=*), Parameter :: F200 = "( 2 ( 1pe14.6e3, ',' ),              :, 100000000 ( 2 ( 1pe14.6e3, ',' ) ) )"
-  Character(LEN=*), Parameter :: F400 = "( 'Energy',  ',', 'Mid-Energy', ',', :, 100000000 ( i2.2, '-', i3.3, ':', i4.4, '/', i5.5, '/', i4.4, ',', 'error', ',' ) )"
-  Character(LEN=*), Parameter :: F410 = "( 'Energy',  ',', 'Mid_Energy', ',', :, 100000000 ( i6.6, ':', i4.4, '/', i5.5, '/', i4.4,            ',', 'error', ',' ) )"
-  Character(LEN=*), Parameter :: F420 = "( 'Energy',  ',', 'Mid_Energy', ',', :, 100000000 ( i4.4, '/', i5.5, '/', i4.4,                       ',', 'error', ',' ) )"
-  Character(LEN=*), Parameter :: F421 = "( 'Energy',  ',', 'Mid_Energy', ',', :, 100000000 ( i4.4, '/', f6.2, '/', i4.4,                       ',', 'error', ',' ) )"
-  Character(LEN=*), Parameter :: F430 = "( 'Cosine',  ',', 'Mid_Cosine', ',', :, 100000000 ( i4.4, '/', i5.5, '/', i4.4,                       ',', 'error', ',' ) )"
+  Character(LEN=*), Parameter :: F200 = "( 2 ( 1pe15.7e3, ',' ),              :, 100000000 ( 2 ( 1pe15.7e3, ',' ) ) )"
+  Character(LEN=*), Parameter :: F400 = "( 'Energy',  ',', 'Mid-Energy', ',', :, 100000000 ( i3.3, '-', i3.3, ':', i4.4, '/', i5.5, '/', i4.4, ',', 'error', ',' ) )"      ! EEE
+  Character(LEN=*), Parameter :: F410 = "( 'Energy',  ',', 'Mid_Energy', ',', :, 100000000 ( i6.6, ':', i4.4, '/', i5.5, '/', i4.4,            ',', 'error', ',' ) )"      ! CCC
+  Character(LEN=*), Parameter :: F420 = "( 'Energy',  ',', 'Mid_Energy', ',', :, 100000000 ( i4.4, '/', i5.5, '/', i4.4,                       ',', 'error', ',' ) )"      ! BBB, OOO
+  Character(LEN=*), Parameter :: F421 = "( 'Energy',  ',', 'Mid_Energy', ',', :, 100000000 ( i4.4, '/', f6.2, '/', i4.4,                       ',', 'error', ',' ) )"      ! BBB
+  Character(LEN=*), Parameter :: F430 = "( 'Cosine',  ',', 'Mid_Cosine', ',', :, 100000000 ( i4.4, '/', i5.5, '/', i4.4,                       ',', 'error', ',' ) )"      ! AAA
 !
-  Character(LEN=*), Parameter :: F220 = "( 1 ( i7.7,      ',' ),              :, 100000000 ( 2 ( 1pe14.6e3, ',' ) ) )"
-  Character(LEN=*), Parameter :: F440 = "( 'cel/sur', ',',                    :, 100000000 ( i6.6, '/', i4.4,                                  ',', 'error', ',' ) )"
-  Character(LEN=*), Parameter :: F450 = "( 'cel/sur', ',',                    :, 100000000 ( i6.6, '/', i4.4, '/', i4.4,                       ',', 'error', ',' ) )"
-  Character(LEN=*), Parameter :: F460 = "( 'cel/sur', ',',                    :, 100000000 ( i2.2, '/', i3.3, ':', i4.4, '/', i4.4,            ',', 'error', ',' ) )"
-  Character(LEN=*), Parameter :: F470 = "( 'cel/sur', ',',                    :, 100000000 ( i2.2, '/', i3.3, ':', i4.4,                       ',', 'error', ',' ) )"
-  Character(LEN=*), Parameter :: F490 = "( 'cel/sur', ',',                    :, 100000000 ( i4.4, ':', 'Total'                                ',', 'error', ',' ) )"
+  Character(LEN=*), Parameter :: F220 = "( 1 ( i7.7,      ',' ),              :, 100000000 ( 2 ( 1pe15.7e3, ',' ) ) )"
+  Character(LEN=*), Parameter :: F440 = "( 'cel/sur', ',',                    :, 100000000 ( i6.6, '/', i6.6,                                  ',', 'error', ',' ) )"      ! FFF, GGG, HHH, JJJ
+  Character(LEN=*), Parameter :: F450 = "( 'cel/sur', ',',                    :, 100000000 ( i6.6, '/', i4.4, '/', i4.4,                       ',', 'error', ',' ) )"      ! III, KKK
+  Character(LEN=*), Parameter :: F460 = "( 'cel/sur', ',',                    :, 100000000 ( i3.3, '/', i3.3, ':', i4.4, '/', i4.4,            ',', 'error', ',' ) )"      ! LLL, MMM
+  Character(LEN=*), Parameter :: F470 = "( 'cel/sur', ',',                    :, 100000000 ( i3.3, '/', i3.3, ':', i4.4,                       ',', 'error', ',' ) )"      ! NNN
+  Character(LEN=*), Parameter :: F490 = "( 'cel/sur', ',',                    :, 100000000 ( i4.4, ':', 'Total'                                ',', 'error', ',' ) )"      ! PPP
 !
   Character(LEN=*), Parameter :: F230 = "( i3.3, ',', a15, ',' )"
-  Character(LEN=*), Parameter :: F231 = "(                                    :, 100000000 ( i3.3, ',', 2 ( 1pe14.6e3, ',' ) ) )"
-  Character(LEN=*), Parameter :: F480 = "( 'Z  ', ',', 'Element', ',',        :, 100000000 ( a,    ',', 'Cross Sec (Barns)',                   ',', 'error', ',' ) )"
+  Character(LEN=*), Parameter :: F231 = "(                                    :, 100000000 ( i3.3, ',', 2 ( 1pe15.7e3, ',' ) ) )"
+  Character(LEN=*), Parameter :: F480 = "( 'Z  ', ',', 'Element', ',',        :, 100000000 ( a,    ',', 'Cross Sec (Barns)',                   ',', 'error', ',' ) )"      ! DDD
 !
 Contains
 !

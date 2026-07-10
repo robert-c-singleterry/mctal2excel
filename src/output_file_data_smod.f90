@@ -184,8 +184,10 @@ Contains
     Integer(KIND=ikind) :: i
     maxX = 0_ikind
     Do i = 1, num
-       If ( maxX .lt. Xbnum(ital(i)) ) Then
-          maxX = Xbnum(ital(i))
+       If ( ital(i) .ne. 0 ) Then
+          If ( maxX .lt. Xbnum(ital(i)) ) Then
+             maxX = Xbnum(ital(i))
+          End If
        End If
     End Do
   End Procedure Set_Max_Bins
@@ -200,10 +202,12 @@ Contains
     Integer(KIND=ikind) :: i
     Error = .false.
     Do i = 1, num
-       If ( maxX .ne. Xbnum(ital(i)) ) Then
-          Write (*,'(a,i5)') 'bin # is not the same for tally', ital(i)
-          Error = .true.
-          Exit
+       If ( ital(i) .ne. 0 ) Then
+          If ( maxX .ne. Xbnum(ital(i)) ) Then
+             Write (*,'(a,i5)') 'bin # is not the same for tally', ital(i)
+             Error = .true.
+             Exit
+          End If
        End If
     End Do
   End Procedure Check_Max_Bins
@@ -218,9 +222,11 @@ Contains
     Integer(KIND=ikind) :: i
     maxX_out = maxX
     Do i = 1, num
-       If ( tX(ital(i)) ) Then
-          maxX_out = maxX - 1_ikind
-          Exit
+       If ( ital(i) .ne. 0 ) Then
+          If ( tX(ital(i)) ) Then
+             maxX_out = maxX - 1_ikind
+             Exit
+          End If
        End If
     End Do
   End Procedure Reset_Max_Bins
@@ -232,10 +238,12 @@ Contains
     ierr = 0
     Exist = .true.
     Do i = 1, num
-       If ( .not. OFD%usertal(ital(i)) ) Then
-          ierr = i
-          Exist = .false.
-          Exit
+       If ( ital(i) .ne. 0 ) Then
+          If ( .not. OFD%usertal(ital(i)) ) Then
+             ierr = i
+             Exist = .false.
+             Exit
+          End If
        End If
     End Do
   End Procedure User_Bins_Exist
